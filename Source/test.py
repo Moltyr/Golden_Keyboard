@@ -1,4 +1,6 @@
+import mariadb
 
+print("Importation réussie !")
+print(mariadb.__file__)
 
-def main():
-    print("Hello World")
+python -m pip install mariadb
