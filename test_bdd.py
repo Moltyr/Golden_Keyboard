@@ -5,7 +5,7 @@ connexion = mariadb.connect(
     port = 3306,
     user = "root",
     password = "",
-    database = "jeu_apprentissage",
+    database = "apprentissage",
     connect_timeout = 15
 )
 

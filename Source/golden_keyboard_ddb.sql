@@ -1,20 +1,14 @@
 -- ============================================================
--- JEU QUIZ CONSOLE (Python / MariaDB) — Projet BAC+1 Dev Informatique
--- 5 catégories x 30 QUESTION = 150 QUESTION, 3 choix (1 seul bon)
---
--- Import :  mysql -u root -p < quiz_QUESTION.sql
--- ou depuis phpMyAdmin / DBeaver : ouvrir le fichier et exécuter.
--- Encodage : utf8mb4 (les accents sont conservés).
+-- GOLDEN KEYBOARD
+-- 4 (5) catégories x 30 QUESTION = 150 QUESTION, 3 choix (1 bonne réponse)
+-- Import via le terminal :  mysql -u root -p < golden_keyboard_ddb.sql
+-- Import via phpMyAdmin : ouvrir le fichier et exécuter.
+-- Encodage : utf8mb4 (Les accents sont conservés).
 -- ============================================================
 
-CREATE DATABASE IF NOT EXISTS quiz_db
+CREATE DATABASE IF NOT EXISTS golden_keyboard
   CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE quiz_db;
-
--- ⚠️ Les DROP effacent les données existantes : retire-les si tes tables
---    sont déjà remplies (ex. table 'partie' avec des parties en cours).
-DROP TABLE IF EXISTS QUESTION;
-DROP TABLE IF EXISTS categories;
+USE golden_keyboard;
 
 -- ------------------------------------------------------------
 -- Schéma
@@ -26,9 +20,9 @@ CREATE TABLE IF NOT EXISTS JOUEUR(
 
 CREATE TABLE IF NOT EXISTS PARTIE (
   id_partie INT AUTO_INCREMENT PRIMARY KEY,
-  id_joueur VARCHAR(16) NOT NULL,
+  id_joueur INT NOT NULL,
   score_final INT,
-  statut_partie LOGICAL NOT NULL,
+  statut_partie BOOLEAN NOT NULL,
   date_sauvegarde DATETIME NOT NULL,
   FOREIGN KEY (id_joueur) REFERENCES JOUEUR(id_joueur)
   ) ENGINE = InnoDB;
@@ -42,7 +36,7 @@ CREATE TABLE IF NOT EXISTS ETAPE(
   id_etape INT AUTO_INCREMENT PRIMARY KEY,
   nb_QUESTION INT NOT NULL,
   type_etape VARCHAR(50) NOT NULL,
-  statut_etape LOGICAL NOT NULL,
+  statut_etape BOOLEAN NOT NULL,
   id_partie INT,
   id_categorie INT,
   FOREIGN KEY(id_partie) REFERENCES PARTIE(id_partie),
@@ -69,7 +63,7 @@ CREATE TABLE IF NOT EXISTS POSER(
 -- ------------------------------------------------------------
 -- Catégories
 -- ------------------------------------------------------------
-INSERT INTO categories (id_categorie, nom_theme) VALUES
+INSERT INTO CATEGORIE (id_categorie, nom_theme) VALUES
   (1, 'Algorithmes'),
   (2, 'Metiers de l''informatique'),
   (3, 'Logique'),
