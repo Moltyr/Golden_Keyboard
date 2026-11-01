@@ -1,8 +1,9 @@
 import os
-
-import mariadb
-
+import random
 import time
+
+import jeu
+import mariadb
 
 os.system("cls")
 #print(mariadb.__file__)
@@ -26,19 +27,33 @@ curseur = connexion.cursor()
 curseur.execute("SELECT VERSION()")
 resultat = curseur.fetchone()
 print(resultat)
-time.sleep(5)
+time.sleep(3)
 os.system("cls")
 
-print("Bienvenue dans le jeu du Golden Keyboard !")
-print()
-print("Veuillez choisir un menu suivant a l'aide de son numéro.")
-print("1. Démarer une nouvelle partie.")
-print("2. Reprendre un partie non fini.")
-print("3. Voir le tableau des meilleurs scores.")
-print("4. Quitter le jeu.")
-print()
-main_menu_asw = input("Saisissez votre choix.")
-if
+def main_menu():
+    print("Bienvenue dans le jeu du Golden Keyboard !")
+    print()
+    print("Veuillez choisir un menu suivant a l'aide de son numéro.")
+    print("1. Démarer une nouvelle partie.")
+    print("2. Reprendre un partie non fini.")
+    print("3. Voir le tableau des meilleurs scores.")
+    print("4. Quitter le jeu.")
+    print()
+
+    main_menu_choice = input("Saisissez votre choix : ")
+    while not main_menu_choice.isdigit():
+        os.system("cls")
+        print("Valeur incorrect, veuillez recommencer.")
+        print()
+        print("1. Démarer une nouvelle partie.")
+        print("2. Reprendre un partie non fini.")
+        print("3. Voir le tableau des meilleurs scores.")
+        print("4. Quitter le jeu.")
+        main_menu_choice = input("Saisissez votre choix : ")
+    jeu.main_menu_choice(int(main_menu_choice))
+
+main_menu()
+
 
 
 
@@ -65,7 +80,7 @@ if
 #  WHERE terminee = 1
 #  ORDER BY score DESC;
 
-#Vérifier le nombre de QUESTION par catégorie (doit faire 30 partout) :
+#Vérifier le nombre de QUESTION par catégorie (doit faire 20 partout) :
 #  SELECT c.nom, COUNT(q.id) AS nb
 #  FROM categories c LEFT JOIN QUESTION q ON q.id_categorie = c.id
 #  GROUP BY c.id, c.nom;
